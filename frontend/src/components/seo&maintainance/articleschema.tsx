@@ -13,7 +13,7 @@ export default function ArticleSchema({
   title,
   description,
   url,
-  image = "https://webndevs.com/images/og/default.jpg",
+  image = "https://webndevs.com/og-image.jpg",
   datePublished,
   dateModified,
   authorName = "WebNDevs Team",

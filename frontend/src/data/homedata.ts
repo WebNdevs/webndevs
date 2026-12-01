@@ -951,7 +951,7 @@ export const homeData = {
           icon: "Database",
           title: "Data Hub",
           description: "Guides, resources, comparisons, and insights.",
-          url: "/data-hub",
+          url: "/datahub",
         },
         {
           icon: "Wrench",

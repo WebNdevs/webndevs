@@ -9,6 +9,7 @@ const CATEGORY = "solutions";
 
 const SLUG_ALIASES: Record<string, string> = {
   "cloud-solutions": "cloud-infrastructure",
+  "cloud_infrastructure": "cloud-infrastructure",
   "cloud": "cloud-infrastructure",
   "marketing-automation": "email-marketing",
   "customer-support": "customer-support-solutions",
@@ -63,7 +64,9 @@ export async function generateStaticParams() {
     return [s, base, `${base}-solutions`].filter(Boolean);
   });
 
-  const allSlugs = Array.from(new Set([...cmsSlugs, ...localSlugs]));
+  const allSlugs = Array.from(
+    new Set([...cmsSlugs, ...localSlugs, ...Object.keys(SLUG_ALIASES)])
+  );
 
   return allSlugs.map((slug) => ({ slug }));
 }
@@ -79,12 +82,13 @@ export async function generateMetadata({
 }: Props): Promise<Metadata> {
   const { slug } = await params;
   const solution = await resolveSolutionPage(slug);
+  const canonicalSlug = SLUG_ALIASES[slug] || slug;
 
   return generateSEOFromCMS(
     {
       title: "Solution | WebNDevs",
       description: "Explore custom software and enterprise solutions from WebNDevs.",
-      path: `/${CATEGORY}/${slug}`,
+      path: `/${CATEGORY}/${canonicalSlug}`,
       keywords: ["solutions", "software solutions", "enterprise web apps"],
     },
     solution

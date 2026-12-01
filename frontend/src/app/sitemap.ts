@@ -2,9 +2,7 @@ import { MetadataRoute } from "next";
 import { IndustryPages } from "@/data/industry";
 import { ServicePages } from "@/data/services";
 import { solutionPages } from "@/data/solution";
-import { blogArticles, caseStudyArticles } from "@/data/articles";
-import { getModule } from "@/data/content";
-import { ContentCardProps } from "@/components/cards/content-card";
+import { getArticleCollection, getModule } from "@/data/content";
 
 export const dynamic = "force-static";
 
@@ -32,10 +30,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/tools`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
   ];
 
-  // Attempt fetching live module pages from backend API
-  const [liveServices, liveArticles] = await Promise.all([
+  // Fetch live service pages and merged blog/case-study collections
+  const [liveServices, blogs, caseStudies] = await Promise.all([
     getModule("service").catch(() => []),
-    getModule("article").catch(() => []),
+    getArticleCollection("blogs"),
+    getArticleCollection("case-studies"),
   ]);
 
   const industrySlugs = IndustryPages.map((item) => (item.slug || "").replace(/^\/+/, "")).filter(Boolean);
@@ -47,30 +46,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const solutionSlugs = solutionPages.map((item) => (item.slug || "").replace(/^\/+/, "")).filter(Boolean);
 
-  // Extract live articles items from backend API
-  const blogSection = liveArticles.find((p) => p.slug === "/blogs" || p.slug === "blogs");
-  const liveBlogItems = (
-    (blogSection?.content as { items?: ContentCardProps[] })?.items ||
-    blogSection?.items ||
-    []
-  ) as ContentCardProps[];
+  const blogSlugSet = new Set<string>(
+    blogs.map((item) => (item.slug || "").replace(/^\/+/, ""))
+  );
 
-  const caseStudySection = liveArticles.find((p) => p.slug === "/case-studies" || p.slug === "case-studies");
-  const liveCaseStudyItems = (
-    (caseStudySection?.content as { items?: ContentCardProps[] })?.items ||
-    caseStudySection?.items ||
-    []
-  ) as ContentCardProps[];
-
-  const blogSlugSet = new Set<string>([
-    ...blogArticles.map((item) => (item.slug || "").replace(/^\/+/, "")),
-    ...liveBlogItems.map((item) => (item.slug || "").replace(/^\/+/, "")),
-  ]);
-
-  const caseStudySlugSet = new Set<string>([
-    ...caseStudyArticles.map((item) => (item.slug || "").replace(/^\/+/, "")),
-    ...liveCaseStudyItems.map((item) => (item.slug || "").replace(/^\/+/, "")),
-  ]);
+  const caseStudySlugSet = new Set<string>(
+    caseStudies.map((item) => (item.slug || "").replace(/^\/+/, ""))
+  );
 
   const dynamicRoutes: MetadataRoute.Sitemap = [
     ...industrySlugs.map((slug) => ({

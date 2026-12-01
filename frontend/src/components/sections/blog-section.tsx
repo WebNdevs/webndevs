@@ -1,16 +1,16 @@
 import { HeaderSection, HeaderSectionProps } from '../cards/header-card';
-import { ContentCardProps } from '../cards/content-card';
 import { ContentViewer } from '../cards/content-view';
 import { ShortCTA, ShortCTAProps } from './cta-section';
 import { PageHero, PageHeroProps } from './pagehero';
-import { getPage, NormalizedPage } from '@/data/content';
+import { getArticleCollection, getPage } from '@/data/content';
 
 export async function BlogSection() {
-  const section = await getPage("article", "/blogs");
-  const blog = section?.content as NormalizedPage | undefined;
-  const items = ((blog?.items || section?.items || (section as any)?.content?.items || []) as ContentCardProps[]);
-  
-  if(!section) return null;
+  const [section, items] = await Promise.all([
+    getPage("article", "/blogs"),
+    getArticleCollection("blogs"),
+  ]);
+
+  if (!section) return null;
 
   return (
     <section id='blogs' className="py-20 px-6 bg-[#0B0F14]">

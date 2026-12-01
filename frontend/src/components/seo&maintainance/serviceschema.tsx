@@ -11,7 +11,7 @@ export default function ServiceSchema({
   description,
   url,
   category = "Technology Services",
-  image = "https://webndevs.com/images/og/default.jpg",
+  image = "https://webndevs.com/og-image.jpg",
 }: ServiceSchemaProps) {
   const fullUrl = url.startsWith("http") ? url : `https://webndevs.com${url.startsWith("/") ? url : "/" + url}`;
 

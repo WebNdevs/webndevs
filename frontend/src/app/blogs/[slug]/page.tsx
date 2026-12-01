@@ -1,15 +1,9 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { getPage } from "@/data/content";
+import { getArticleCollection } from "@/data/content";
 import { ContentCardProps } from "@/components/cards/content-card";
 import { ArticleDetail } from "@/components/sections/article-detail";
-
-async function getBlogArticles(): Promise<ContentCardProps[]> {
-  const page = await getPage("article", "/blogs");
-  if (!page) return [];
-  const contentSection = page.content as { items?: ContentCardProps[] } | undefined;
-  return contentSection?.items || (page as unknown as { items?: ContentCardProps[] }).items || (page as any).items || [];
-}
+import { generateSEO } from "@/data/seo";
 
 function findMatchingArticle(articles: ContentCardProps[], slugParam: string): ContentCardProps | undefined {
   const target = slugParam.trim().replace(/^\/+/, "").replace(/^blogs\//, "");
@@ -26,7 +20,7 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  const articles = await getBlogArticles();
+  const articles = await getArticleCollection("blogs");
   return articles
     .filter((a) => Boolean(a.slug))
     .map((a) => ({
@@ -36,34 +30,41 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const articles = await getBlogArticles();
+  const articles = await getArticleCollection("blogs");
   const article = findMatchingArticle(articles, slug);
 
   if (!article) {
-    return {
+    return generateSEO({
       title: "Article Not Found",
       description: "The requested article could not be found.",
-    };
+      path: `/blogs/${slug}`,
+      noIndex: true,
+    });
   }
 
-  return {
-    title: article.title,
-    description: article.excerpt || article.title,
+  const cleanSlug = (article.slug || slug).trim().replace(/^\/+/, "").replace(/^blogs\//, "");
+  const seo = generateSEO({
+    title: article.title || "Blog Article",
+    description: article.excerpt || article.title || "Read insights from WebNDevs.",
+    path: `/blogs/${cleanSlug}`,
+    image: article.image || "/og-image.jpg",
     keywords: article.tags || ["web development", "software", "tech blog"],
+  });
+
+  return {
+    ...seo,
     openGraph: {
-      title: article.title,
-      description: article.excerpt,
+      ...seo.openGraph,
       type: "article",
       publishedTime: article.date,
       authors: article.author ? [article.author] : undefined,
-      images: article.image ? [{ url: article.image }] : undefined,
     },
   };
 }
 
 export default async function Page({ params }: Props) {
   const { slug } = await params;
-  const articles = await getBlogArticles();
+  const articles = await getArticleCollection("blogs");
   const article = findMatchingArticle(articles, slug);
 
   if (!article) {

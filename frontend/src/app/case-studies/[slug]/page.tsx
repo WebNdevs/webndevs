@@ -1,15 +1,9 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { getPage } from "@/data/content";
+import { getArticleCollection } from "@/data/content";
 import { ContentCardProps } from "@/components/cards/content-card";
 import { ArticleDetail } from "@/components/sections/article-detail";
-
-async function getCaseStudies(): Promise<ContentCardProps[]> {
-  const page = await getPage("article", "/case-studies");
-  if (!page) return [];
-  const contentSection = page.content as { items?: ContentCardProps[] } | undefined;
-  return contentSection?.items || (page as unknown as { items?: ContentCardProps[] }).items || (page as any).items || [];
-}
+import { generateSEO } from "@/data/seo";
 
 function findMatchingStudy(studies: ContentCardProps[], slugParam: string): ContentCardProps | undefined {
   const target = slugParam.trim().replace(/^\/+/, "").replace(/^case-studies\//, "");
@@ -26,7 +20,7 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  const studies = await getCaseStudies();
+  const studies = await getArticleCollection("case-studies");
   return studies
     .filter((s) => Boolean(s.slug))
     .map((s) => ({
@@ -36,34 +30,41 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const studies = await getCaseStudies();
+  const studies = await getArticleCollection("case-studies");
   const study = findMatchingStudy(studies, slug);
 
   if (!study) {
-    return {
+    return generateSEO({
       title: "Case Study Not Found",
       description: "The requested case study could not be found.",
-    };
+      path: `/case-studies/${slug}`,
+      noIndex: true,
+    });
   }
 
-  return {
-    title: study.title,
-    description: study.excerpt || study.title,
+  const cleanSlug = (study.slug || slug).trim().replace(/^\/+/, "").replace(/^case-studies\//, "");
+  const seo = generateSEO({
+    title: study.title || "Case Study",
+    description: study.excerpt || study.title || "Explore client results with WebNDevs.",
+    path: `/case-studies/${cleanSlug}`,
+    image: study.image || "/og-image.jpg",
     keywords: study.tags || ["case study", "client success", "software engineering"],
+  });
+
+  return {
+    ...seo,
     openGraph: {
-      title: study.title,
-      description: study.excerpt,
+      ...seo.openGraph,
       type: "article",
       publishedTime: study.date,
       authors: study.author ? [study.author] : undefined,
-      images: study.image ? [{ url: study.image }] : undefined,
     },
   };
 }
 
 export default async function Page({ params }: Props) {
   const { slug } = await params;
-  const studies = await getCaseStudies();
+  const studies = await getArticleCollection("case-studies");
   const study = findMatchingStudy(studies, slug);
 
   if (!study) {

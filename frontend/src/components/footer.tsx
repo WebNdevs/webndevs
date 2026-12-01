@@ -11,6 +11,8 @@ const FOOTER_LINKS = {
     { label: "UI/UX Design", href: "/services/ui-ux-design" },
     { label: "AI & Automation", href: "/services/ai-automation" },
     { label: "Digital Marketing", href: "/services/digital-marketing" },
+    { label: "Branding & Design", href: "/services/branding-design" },
+    { label: "Data Analytics", href: "/services/data-analytics" },
     { label: "All Services", href: "/services" },
   ],
 

@@ -18,7 +18,7 @@ export function LadderCard({icon, title, number, description, duration, align} :
   
   const card = (
     <motion.div
-      initial={{ opacity: 0, y: 40, scale: 0.95 }}
+      initial={{ opacity: 1, y: 24, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6, type: "spring", stiffness: 100, damping: 15 }}

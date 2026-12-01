@@ -132,7 +132,7 @@ export const dataHubData = {
       cta: {
         preview: {
           text: "Explore Data Hub",
-          url: "/data-hub"
+          url: "/datahub"
         },
         full: {
           description:

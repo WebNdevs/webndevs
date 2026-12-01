@@ -17,7 +17,7 @@ export function generateSEO({
   title,
   description,
   path,
-  image = "/images/og/default.jpg",
+  image = "/og-image.jpg",
   keywords = [],
   noIndex = false,
 }: SEOProps): Metadata {
@@ -40,9 +40,13 @@ export function generateSEO({
       follow: !noIndex,
     },
 
-    alternates: {
-      canonical: absoluteUrl,
-    },
+    ...(noIndex
+      ? {}
+      : {
+          alternates: {
+            canonical: absoluteUrl,
+          },
+        }),
 
     openGraph: {
       title,

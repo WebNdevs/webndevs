@@ -2,6 +2,7 @@ import { cache } from "react";
 import { API_BASE_URL } from "@/config/api";
 import { mergeSectionData, mergeItemData } from "@/data/schema";
 import { blogArticles, caseStudyArticles } from "@/data/articles";
+import type { ContentCardProps } from "@/components/cards/content-card";
 
 // `next.config.ts` builds this app with `output: "export"` (a static HTML
 // export, no Next.js server in production), so this `revalidate` value has
@@ -622,6 +623,32 @@ export async function getPage(
   }
 
   return undefined;
+}
+
+export async function getArticleCollection(
+  category: "blogs" | "case-studies"
+): Promise<ContentCardProps[]> {
+  const page = await getPage("article", `/${category}`);
+  const contentSection = page?.content as { items?: ContentCardProps[] } | undefined;
+  const cmsItems = (
+    contentSection?.items ||
+    (page as unknown as { items?: ContentCardProps[] })?.items ||
+    []
+  ) as ContentCardProps[];
+
+  const localItems = category === "blogs" ? blogArticles : caseStudyArticles;
+  const seen = new Set<string>();
+  const merged: ContentCardProps[] = [];
+  const prefixRegex = new RegExp(`^${category}/`);
+
+  for (const item of [...cmsItems, ...localItems]) {
+    const cleanSlug = (item.slug || "").trim().replace(/^\/+/, "").replace(prefixRegex, "");
+    if (!cleanSlug || seen.has(cleanSlug)) continue;
+    seen.add(cleanSlug);
+    merged.push({ ...item, slug: cleanSlug });
+  }
+
+  return merged;
 }
 
 export async function getSection(module: ModuleName, pathname: string, key: string): Promise<NormalizedSection | undefined> {

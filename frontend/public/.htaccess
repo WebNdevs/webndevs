@@ -1,0 +1,49 @@
+Options -Indexes
+RewriteEngine On
+
+# Serve real HTTP 404 (not 200 OK) when a route or file does not exist
+ErrorDocument 404 /404.html
+
+# Serve existing files directly (including /404.html, /_next/*, images, sitemap.xml, robots.txt)
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Serve root homepage directly
+RewriteRule ^$ index.html [L]
+
+# 301 Redirects for internal broken/aliased links
+RewriteRule ^data-hub/?$ /datahub [R=301,L,NC]
+RewriteRule ^solutions/cloud-solutions/?$ /solutions/cloud-infrastructure [R=301,L,NC]
+RewriteRule ^solutions/customer-support/?$ /solutions/customer-support-solutions [R=301,L,NC]
+
+# 301 Redirects for legacy WordPress root-level service URLs
+RewriteRule ^web-development/?$ /services/web-development [R=301,L,NC]
+RewriteRule ^mobile-app-development/?$ /services/mobile-app-development [R=301,L,NC]
+RewriteRule ^ui-ux-design/?$ /services/ui-ux-design [R=301,L,NC]
+RewriteRule ^digital-marketing/?$ /services/digital-marketing [R=301,L,NC]
+RewriteRule ^branding-design/?$ /services/branding-design [R=301,L,NC]
+RewriteRule ^data-analytics/?$ /services/data-analytics [R=301,L,NC]
+RewriteRule ^ai-automation/?$ /services/ai-automation [R=301,L,NC]
+
+# 410 Gone for removed WordPress archives, taxonomies, feeds, and WP system endpoints
+RewriteRule ^(category|tag|author|wp-content|wp-includes|wp-admin|wp-json)(/.*)?$ - [G,L,NC]
+RewriteRule (^|/)feed/?$ - [G,L,NC]
+RewriteRule ^wp-login\.php$ - [G,L,NC]
+RewriteRule ^xmlrpc\.php$ - [G,L,NC]
+
+# Canonicalize trailing slashes for static HTML routes (ignore dirs that have index.html)
+RewriteCond %{REQUEST_FILENAME}/index.html !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Serve extensionless Next.js static HTML files (e.g. /services/branding-design -> /services/branding-design.html)
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)$ $1.html [L]
+
+# Serve directory index.html when present
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^ - [L]
+
+# Everything else returns genuine HTTP 404 (renders /404.html via ErrorDocument 404)
+RewriteCond %{REQUEST_URI} !^/404\.html$ [NC]
+RewriteRule ^ - [R=404,L]

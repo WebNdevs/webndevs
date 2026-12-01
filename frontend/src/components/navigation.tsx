@@ -15,7 +15,7 @@ type MegaMenuProps = {
 const FALLBACK_NAV: MegaMenuItem[] = [
   { label: "Services", to: "/services" },
   { label: "Portfolio", to: "/portfolio" },
-  { label: "Data Hub", to: "/data-hub" },
+  { label: "Data Hub", to: "/datahub" },
   { label: "Contact", to: "/contact" },
 ];
 

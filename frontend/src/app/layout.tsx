@@ -50,10 +50,6 @@ export const metadata: Metadata = {
     },
   },
 
-  alternates: {
-    canonical: "/",
-  },
-
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -64,7 +60,7 @@ export const metadata: Metadata = {
       "Modern websites, AI automation, business software and digital solutions.",
     images: [
       {
-        url: "/images/og/default.jpg",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "WebNDevs",
@@ -77,7 +73,7 @@ export const metadata: Metadata = {
     title: "WebNDevs",
     description:
       "Modern websites, AI automation, business software and digital solutions.",
-    images: ["/images/og/default.jpg"],
+    images: ["/og-image.jpg"],
   },
 
   icons: {

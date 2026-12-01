@@ -24,15 +24,15 @@ export function ScrollReveal({
   const getVariants = () => {
     switch (direction) {
       case 'up':
-        return { hidden: { opacity: 0, y: distance }, visible: { opacity: 1, y: 0 } };
+        return { hidden: { opacity: 1, y: distance }, visible: { opacity: 1, y: 0 } };
       case 'down':
-        return { hidden: { opacity: 0, y: -distance }, visible: { opacity: 1, y: 0 } };
+        return { hidden: { opacity: 1, y: -distance }, visible: { opacity: 1, y: 0 } };
       case 'left':
-        return { hidden: { opacity: 0, x: distance }, visible: { opacity: 1, x: 0 } };
+        return { hidden: { opacity: 1, x: distance }, visible: { opacity: 1, x: 0 } };
       case 'right':
-        return { hidden: { opacity: 0, x: -distance }, visible: { opacity: 1, x: 0 } };
+        return { hidden: { opacity: 1, x: -distance }, visible: { opacity: 1, x: 0 } };
       default:
-        return { hidden: { opacity: 0, y: distance }, visible: { opacity: 1, y: 0 } };
+        return { hidden: { opacity: 1, y: distance }, visible: { opacity: 1, y: 0 } };
     }
   };
 
