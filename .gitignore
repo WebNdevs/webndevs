@@ -77,3 +77,5 @@ backend/apis/.phpunit.result.cache
 /guide.md
 /jsonformat.md
 /WND (1).zip
+/.agents/
+/webndevs-7figure-dev-kit/
