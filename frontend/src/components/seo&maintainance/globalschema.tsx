@@ -16,22 +16,31 @@ export default function GlobalOrganizationSchema() {
               "caption": "WebNDevs Logo"
             },
             "description": "Enterprise-grade web development, custom software engineering, and AI workflow automation agency.",
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "telephone": "+91-9950916258",
-              "contactType": "sales",
-              "email": "hitesh@webndevs.com",
-              "areaServed": "Worldwide",
-              "availableLanguage": ["English", "Hindi"]
-            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+91-9887603015",
+                "contactType": "sales",
+                "email": "sales@webndevs.com",
+                "areaServed": "Worldwide",
+                "availableLanguage": ["English", "Hindi"]
+              },
+              {
+                "@type": "ContactPoint",
+                "telephone": "+1-7627603015",
+                "contactType": "sales",
+                "email": "sales@webndevs.com",
+                "areaServed": "US",
+                "availableLanguage": ["English"]
+              }
+            ],
             "sameAs": [
-              "https://github.com/webndevs",
-              "https://twitter.com/webndevs",
               "https://linkedin.com/company/webndevs",
-              "https://clutch.co/profile/webndevs",
-              "https://goodfirms.co/company/webndevs",
-              "https://designrush.com/agency/profile/webndevs",
-              "https://upwork.com/agencies/webndevs"
+              "https://github.com/webndevs",
+              "https://instagram.com/webndevs",
+              "https://X.com/webndevs",
+              "https://threads.com/@webndevs",
+              "https://facebook.com/profile.php?id=61568037170595"
             ]
           },
           {
@@ -60,7 +69,7 @@ export default function GlobalOrganizationSchema() {
             "name": "WebNDevs",
             "image": "https://webndevs.com/logo.png",
             "url": "https://webndevs.com",
-            "telephone": "+91-9950916258",
+            "telephone": "+91-9887603015",
             "priceRange": "$$",
             "address": {
               "@type": "PostalAddress",

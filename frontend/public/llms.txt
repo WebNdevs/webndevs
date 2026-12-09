@@ -1,0 +1,63 @@
+# WebNDevs
+
+> WebNDevs is a full-cycle custom software engineering, web development, and AI automation agency based in Jaipur, Rajasthan, India — serving startups and enterprises worldwide. We architect and build scalable Next.js web applications, custom business software, mobile apps, and AI workflow automation systems.
+
+## About
+
+WebNDevs operates as an end-to-end digital engineering partner — handling product strategy, UI/UX design, full-stack engineering, cloud deployment, AI automation, and organic growth under one roof.
+
+We have delivered 50+ production projects with a 98% client satisfaction rate and provide ongoing SLA support.
+
+## Core Services
+
+### Web Development
+High-performance, SEO-optimized websites and web platforms built with Next.js, React, TypeScript, Laravel, and headless/custom CMS architectures.
+
+### Custom Software Development
+Tailored business platforms including SaaS applications, CRM/ERP systems, booking engines, inventory systems, and enterprise APIs using Node.js, Python, Laravel, and PostgreSQL/MySQL.
+
+### Mobile App Development
+Native and cross-platform iOS and Android applications built with React Native, Swift, and Kotlin.
+
+### AI & Business Process Automation
+AI agents, customer support copilots, and workflow automation connecting CRMs, support desks, and internal databases via custom APIs, LangChain, OpenAI, n8n, Make, and Zapier.
+
+### UI/UX Design
+User research, design systems, interactive Figma prototypes, and conversion-focused product interfaces.
+
+### Digital Marketing & Technical SEO
+Technical SEO, programmatic SEO architectures, analytics tracking, and search growth campaigns for Google and AI search engines.
+
+### Data Analytics & Business Intelligence
+Executive Power BI dashboards, Tableau visualizations, and real-time operational reporting pipelines.
+
+## Contact Information
+
+- **Website:** https://webndevs.com
+- **Sales Email:** sales@webndevs.com
+- **India Phone:** +91-9887603015
+- **US Phone:** +1-7627603015
+- **Location:** Malviya Nagar, Jaipur, Rajasthan 302017, India
+- **Working Hours:** Monday-Saturday, 9:00 AM - 6:00 PM IST
+- **Languages:** English, Hindi
+
+## Social Profiles
+
+- **LinkedIn:** https://linkedin.com/company/webndevs
+- **GitHub:** https://github.com/webndevs
+- **Instagram:** https://instagram.com/webndevs
+
+## Key Pages
+
+- Homepage: https://webndevs.com
+- Services: https://webndevs.com/services
+- Case Studies: https://webndevs.com/case-studies
+- Portfolio: https://webndevs.com/portfolio
+- Free Tools & Calculators: https://webndevs.com/free-tools
+- Solutions: https://webndevs.com/solutions
+- Industries: https://webndevs.com/industries
+- Blog: https://webndevs.com/blogs
+- About Us: https://webndevs.com/about
+- Contact: https://webndevs.com/contact
+- FAQ: https://webndevs.com/faq
+

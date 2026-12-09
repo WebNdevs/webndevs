@@ -4,6 +4,7 @@ import { useState, useId } from "react";
 import { DSButton, DSInput } from "./DScomponents";
 import { ArrowRight, Calendar } from "lucide-react";
 import { API_BASE_URL } from "@/config/api";
+import { trackEvent } from "@/data/analytics";
 
 const SERVICES = [
   "Web Development",
@@ -16,11 +17,19 @@ const SERVICES = [
   "Not Sure / Multiple Services",
 ];
 
+const BUDGET_RANGES = [
+  "Under $10k (MVP / Sprint)",
+  "$10k – $25k (Custom Web App / Automation)",
+  "$25k – $50k (Full SaaS / Enterprise System)",
+  "$50k+ (Dedicated Engineering Squad)",
+];
+
 const EMPTY_FORM = {
   name: "",
   email: "",
   phone: "",
   service: SERVICES[0],
+  budget: BUDGET_RANGES[1],
   message: "",
   address: "", // Honeypot field for spam prevention
 };
@@ -32,6 +41,7 @@ type Status = { state: "idle" } | { state: "loading" } | { state: "success" } | 
 export function CTAForm() {
   const [form, setForm] = useState(EMPTY_FORM);
   const serviceSelectId = useId();
+  const budgetSelectId = useId();
   const projectBriefId = useId();
   const honeypotId = useId();
 
@@ -88,7 +98,7 @@ export function CTAForm() {
           name: form.name,
           email: form.email,
           phone: form.phone || null,
-          project_brief: form.message,
+          project_brief: `[Budget: ${form.budget}]\n\n${form.message}`,
           address: form.address || null, // send honeypot field
         }),
       });
@@ -100,6 +110,11 @@ export function CTAForm() {
       }
 
       setForm({ ...EMPTY_FORM });
+
+      trackEvent("generate_lead", {
+        service: form.service,
+        source: "cta_form",
+      });
 
       setStatus({
         state: "success",
@@ -224,6 +239,27 @@ export function CTAForm() {
                   value={service}
                 >
                   {service}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor={budgetSelectId} className="block text-[#F9FAFB] text-[14px] font-medium mb-2">
+              Estimated Investment Range
+            </label>
+
+            <select
+              id={budgetSelectId}
+              value={form.budget}
+              onChange={(e) =>
+                handleChange("budget", e.target.value)
+              }
+              className="w-full px-4 py-3 bg-[#111827] border border-[#374151] rounded-lg text-[#F9FAFB] text-[16px] outline-none focus:border-[#22C55E] focus:ring-2 focus:ring-[#22C55E]/20 transition-colors"
+            >
+              {BUDGET_RANGES.map((range) => (
+                <option key={range} value={range}>
+                  {range}
                 </option>
               ))}
             </select>

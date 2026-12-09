@@ -91,35 +91,35 @@ export function HeroSection() {
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#22C55E]/10 border border-[#22C55E]/20 rounded-full mb-6">
               <div className="w-2 h-2 bg-[#22C55E] rounded-full animate-pulse" />
-              <span className="text-[14px] font-medium text-[#22C55E]">
-                Your Complete Digital Partner
+              <span className="text-[13px] font-semibold tracking-wide text-[#22C55E]">
+                FULL-CYCLE SOFTWARE &amp; AI ENGINEERING PARTNER
               </span>
             </div>
 
-            <h1 className="mb-6 text-4xl font-bold leading-tight text-[#F9FAFB] sm:text-5xl lg:text-[56px]">
-              Stop Hiring Multiple Freelancers.{' '}
+            <h1 className="mb-6 text-4xl font-bold leading-tight text-[#F9FAFB] sm:text-5xl lg:text-[52px]">
+              We Engineer Scalable Software,{' '}
               <span className="bg-linear-to-r from-[#22C55E] to-[#06B6D4] bg-clip-text text-transparent">
-                Get One Expert Team.
+                High-Converting Web Apps &amp; AI Workflows.
               </span>
             </h1>
 
             <p className="mb-8 text-base leading-relaxed text-[#D1D5DB] sm:text-lg">
-              We build websites, apps, and automation systems that actually grow your business. 
-              From design to deployment to marketing—everything under one roof.
+              Partner with one senior product, design, and AI engineering team—delivering production
+              systems from architecture to growth without agency bloat.
             </p>
 
             {/* CTAs */}
             <div className="flex flex-wrap gap-4 mb-8">
               <DSButton asChild size="lg">
                 <a href="#get-started">
-                  Start Your Project
+                  Book a Strategy Call
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </a>
               </DSButton>
               <DSButton asChild variant="secondary" size="lg">
-                <a href="#portfolio">
+                <a href="/case-studies">
                   <Play className="mr-2 w-5 h-5" />
-                  See Our Work
+                  Explore Case Studies
                 </a>
               </DSButton>
             </div>

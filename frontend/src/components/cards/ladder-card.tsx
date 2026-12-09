@@ -24,40 +24,20 @@ export function LadderCard({icon, title, number, description, duration, align} :
       transition={{ duration: 0.6, type: "spring", stiffness: 100, damping: 15 }}
     >
       <DSCard hoverable className="bg-transparent bg-linear-to-r from-[#22C55E]/5 to-[#06B6D4]/5">
-        <div className={`flex items-start gap-4 ${isLeft ? "lg:flex-row-reverse" : "" }`}>
-          {icon && (
+        <div className={`flex items-start gap-4 ${isLeft ? "lg:flex-row-reverse" : ""}`}>
+          {icon && Icon && (
             <div className="w-14 h-14 rounded-xl bg-linear-to-br from-[#22C55E]/10 to-[#06B6D4]/10 border border-[#22C55E]/20 flex items-center justify-center shrink-0">
               <Icon className="w-7 h-7 text-[#22C55E]" />
             </div>
           )}
-          <div className={`flex-1 text-left ${isLeft ? "lg:text-right" : "" }`}>
-            <div className={`flex items-center gap-3 mb-3 justify-start ${isLeft ? "lg:justify-end" : "" }`}>
-              {isLeft ? (
-                <>
-                  <h3 style={{ fontSize: '24px' }} className="hidden lg:block font-bold text-[#F9FAFB]">
-                    {title}
-                  </h3>
-                  <span className="hidden lg:block text-[32px] font-bold text-[#22C55E]/70">
-                    {number}
-                  </span>
-                  
-                  <span className="lg:hidden text-[32px] font-bold text-[#22C55E]/70">
-                    {number}
-                  </span>
-                  <h3 style={{ fontSize: '24px' }} className="lg:hidden font-bold text-[#F9FAFB]">
-                    {title}
-                  </h3>
-                </>
-              ) : (
-                <>
-                  <span className="text-[32px] font-bold text-[#22C55E]/70">
-                    {number}
-                  </span>
-                  <h3 style={{ fontSize: '24px' }} className="font-bold text-[#F9FAFB]">
-                    {title}
-                  </h3>
-                </>
-              )}
+          <div className={`flex-1 text-left ${isLeft ? "lg:text-right" : ""}`}>
+            <div className={`flex items-center gap-3 mb-3 justify-start ${isLeft ? "lg:justify-end lg:flex-row-reverse" : ""}`}>
+              <span className="text-[32px] font-bold text-[#22C55E]/70">
+                {number}
+              </span>
+              <h3 style={{ fontSize: '24px' }} className="font-bold text-[#F9FAFB]">
+                {title}
+              </h3>
             </div>
             <p className="text-[14px] text-[#9CA3AF] mb-3 leading-relaxed">
               {description}
@@ -71,33 +51,21 @@ export function LadderCard({icon, title, number, description, duration, align} :
     </motion.div>
   );
 
-  return(
-    <>
-      {/* Mobile view */}
-      <div className="block lg:hidden w-full pl-8 md:pl-12 relative">
-        {card}
-      </div>
-
-      {/* Desktop view */}
-      <div className="hidden lg:grid grid-cols-2 gap-12 items-center">
-        {isLeft ? (
-          <>
-            <div>
-              {card}
-            </div>
-            <div />
-          </>
-        ) : (
-          <>
-            <div />
-            <div>
-              {card}
-            </div>
-          </>
-        )}
-      </div>
-    </>
-  )
+  return (
+    <div className="w-full pl-8 md:pl-12 lg:pl-0 grid grid-cols-1 lg:grid-cols-2 lg:gap-12 items-center">
+      {isLeft ? (
+        <>
+          <div>{card}</div>
+          <div className="hidden lg:block" />
+        </>
+      ) : (
+        <>
+          <div className="hidden lg:block" />
+          <div>{card}</div>
+        </>
+      )}
+    </div>
+  );
 }
 
 

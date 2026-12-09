@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Calculator, Zap, DollarSign, Clock, CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
+import { trackEvent } from "@/data/analytics";
 
 export function FreeCalculators() {
   const [activeTab, setActiveTab] = useState<"cost" | "roi">("cost");
@@ -262,6 +263,14 @@ export function FreeCalculators() {
 
             <a
               href={`/contact?project=${projectType}&scope=${scope}&est=${estimatedCostMin}`}
+              onClick={() =>
+                trackEvent("calculator_complete", {
+                  calculator: "cost_estimator",
+                  project_type: projectType,
+                  scope,
+                  estimate_min: estimatedCostMin,
+                })
+              }
               className="mt-8 flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-[#090D11] font-bold text-sm transition-all shadow-lg hover:shadow-green-500/20"
             >
               Get Exact Proposal Quote <ArrowRight className="w-4 h-4" />
@@ -274,10 +283,12 @@ export function FreeCalculators() {
           <div className="lg:col-span-2 space-y-6">
             <div>
               <div className="flex justify-between text-sm font-semibold text-[#E5E7EB] mb-2">
-                <span>Team Members Performing Repetitive Tasks:</span>
+                <label htmlFor="roi-team-size">Team Members Performing Repetitive Tasks:</label>
                 <span className="text-[#22C55E] font-bold">{teamSize} People</span>
               </div>
               <input
+                id="roi-team-size"
+                name="teamSize"
                 type="range"
                 min="1"
                 max="50"
@@ -289,10 +300,12 @@ export function FreeCalculators() {
 
             <div>
               <div className="flex justify-between text-sm font-semibold text-[#E5E7EB] mb-2">
-                <span>Hours Spent Per Person / Week on Manual Tasks:</span>
+                <label htmlFor="roi-hours-per-week">Hours Spent Per Person / Week on Manual Tasks:</label>
                 <span className="text-[#22C55E] font-bold">{hoursPerWeek} Hours/wk</span>
               </div>
               <input
+                id="roi-hours-per-week"
+                name="hoursPerWeek"
                 type="range"
                 min="2"
                 max="30"
@@ -304,10 +317,12 @@ export function FreeCalculators() {
 
             <div>
               <div className="flex justify-between text-sm font-semibold text-[#E5E7EB] mb-2">
-                <span>Average Hourly Cost per Employee ($):</span>
+                <label htmlFor="roi-hourly-rate">Average Hourly Cost per Employee ($):</label>
                 <span className="text-[#22C55E] font-bold">${hourlyRate}/hr</span>
               </div>
               <input
+                id="roi-hourly-rate"
+                name="hourlyRate"
                 type="range"
                 min="20"
                 max="150"
@@ -320,10 +335,12 @@ export function FreeCalculators() {
 
             <div>
               <div className="flex justify-between text-sm font-semibold text-[#E5E7EB] mb-2">
-                <span>Target Workflow Automation Rate:</span>
+                <label htmlFor="roi-automation-pct">Target Workflow Automation Rate:</label>
                 <span className="text-[#22C55E] font-bold">{automationPct}% Automated</span>
               </div>
               <input
+                id="roi-automation-pct"
+                name="automationPct"
                 type="range"
                 min="30"
                 max="90"
@@ -363,6 +380,13 @@ export function FreeCalculators() {
 
             <a
               href={`/contact?reason=ai_automation&savings=${yearlyCostSaved}`}
+              onClick={() =>
+                trackEvent("calculator_complete", {
+                  calculator: "ai_roi",
+                  team_size: teamSize,
+                  annual_savings: yearlyCostSaved,
+                })
+              }
               className="mt-8 flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-[#090D11] font-bold text-sm transition-all shadow-lg hover:shadow-green-500/20"
             >
               Automate My Workflows <ArrowRight className="w-4 h-4" />

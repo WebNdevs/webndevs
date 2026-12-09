@@ -3,6 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ScrollReveal } from "../animations/scroll-reveal";
 
+export type ArticleFAQ = {
+  question: string;
+  answer: string;
+};
+
 export type ContentCardProps = {
   title?: string;
   excerpt?: string;
@@ -14,6 +19,7 @@ export type ContentCardProps = {
   featured?: boolean;
   tags?: string[];
   category?: "blogs" | "case-studies";
+  faqs?: ArticleFAQ[];
   onClick?: () => void;
 };
 

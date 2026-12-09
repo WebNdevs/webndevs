@@ -284,6 +284,9 @@ export function GlobalSearch({
   return (
     <div role="search" className="rounded-xl border border-white/10 p-4 mb-16">
       <input
+        id="global-site-search"
+        name="q"
+        type="search"
         value={term}
         onChange={(e) => setTerm(e.target.value)}
         onKeyDown={handleKeyDown}

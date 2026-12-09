@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import Link from "next/link";
 import { DSCard, DSBadge } from "./DScomponents";
 import { ExternalLink, TrendingUp } from "lucide-react";
 import { motion } from "framer-motion";
@@ -32,13 +34,57 @@ export type ResultCardProps = {
   tags?: string[];
   badge?: string;
   url?: string;
+  image?: string;
+  metrics?: string[];
   results?: string[];
 }
 
-export function ResultCard({title, category, description, tags, badge, url, results} : ResultCardProps) {
+export function ResultCard({title, category, description, tags, badge, url, image, metrics, results} : ResultCardProps) {
+  const isInternalLink = Boolean(url && url.startsWith("/"));
+  const metricPills = (metrics && metrics.length > 0 ? metrics : results?.slice(0, 2)) || [];
+
   return(
     <motion.div variants={cardVariants} className="h-full">
       <DSCard hoverable className="flex flex-col h-full bg-transparent bg-linear-to-r from-[#22C55E]/5 to-[#06B6D4]/5">
+        {image ? (
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#1F2937] mb-4">
+            <Image
+              src={image}
+              alt={title || "WebNDevs Project Preview"}
+              fill
+              className="object-cover"
+            />
+          </div>
+        ) : (
+          <div className="aspect-[16/10] w-full rounded-xl border border-[#1F2937] bg-linear-to-br from-[#111827] via-[#0B0F14] to-[#064E3B]/30 p-4 mb-4 flex flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#374151]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#374151]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E]/70" />
+              </div>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#22C55E]">
+                {category || "Production Case"}
+              </span>
+            </div>
+            <div>
+              <p className="text-sm font-bold text-[#F9FAFB] line-clamp-1">{title}</p>
+              {metricPills.length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {metricPills.slice(0, 2).map((pill, i) => (
+                    <span
+                      key={i}
+                      className="rounded-md bg-[#22C55E]/15 border border-[#22C55E]/30 px-2 py-0.5 text-[11px] font-semibold text-[#22C55E] line-clamp-1"
+                    >
+                      {pill}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
         <div className="flex items-center justify-between mb-4">
           { badge && (
             <DSBadge variant={(badge as "default") || "default"}>
@@ -47,9 +93,15 @@ export function ResultCard({title, category, description, tags, badge, url, resu
             </DSBadge>
           )}
           { url && (
-            <a className="text-[#9CA3AF] hover:text-[#22C55E] transition-colors" href={url} target='_blank' rel='noopener noreferrer' aria-label={`Open ${title || 'project site'} in a new tab`} >
-              <ExternalLink className="w-5 h-5" />
-            </a>
+            isInternalLink ? (
+              <Link className="text-[#9CA3AF] hover:text-[#22C55E] transition-colors" href={url} aria-label={`View ${title || 'case study'}`}>
+                <ExternalLink className="w-5 h-5" />
+              </Link>
+            ) : (
+              <a className="text-[#9CA3AF] hover:text-[#22C55E] transition-colors" href={url} target='_blank' rel='noopener noreferrer' aria-label={`Open ${title || 'project site'} in a new tab`} >
+                <ExternalLink className="w-5 h-5" />
+              </a>
+            )
           )}
         </div>
 

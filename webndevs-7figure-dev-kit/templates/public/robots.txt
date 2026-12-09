@@ -1,0 +1,40 @@
+# Robots.txt for WebNDevs
+# Production crawler rules — SEO + AI Search Optimization
+
+User-agent: *
+Allow: /
+Disallow: /_next/
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://webndevs.com/sitemap.xml
+
+# ==============================
+# AI Search Engine Crawler Rules
+# ==============================
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+

@@ -2,7 +2,12 @@ import Shell from "../components/seo&maintainance/shell";
 import "./globals.css"
 import GlobalOrganizationSchema from "../components/seo&maintainance/globalschema";
 import BreadcrumbSchema from "../components/seo&maintainance/breadcrumbschema";
+import { AnalyticsClickTracker } from "../components/seo&maintainance/analytics-tracker";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
+
+const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://webndevs.com"),
@@ -83,6 +88,8 @@ export const metadata: Metadata = {
   },
 
   category: "Technology",
+
+  ...(gscVerification ? { verification: { google: gscVerification } } : {}),
 };
 
 export default function RootLayout({
@@ -95,7 +102,9 @@ export default function RootLayout({
       <body>
         <GlobalOrganizationSchema />
         <BreadcrumbSchema />
+        <AnalyticsClickTracker />
         <Shell>{children}</Shell>
+        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
     </html>
   );

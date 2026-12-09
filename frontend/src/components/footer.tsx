@@ -93,7 +93,7 @@ export function Footer() {
           {/* Company Info */}
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-3 mb-4">
-              <Image src={logo} className="rounded h-14 w-14 object-cover" alt="WebNDevs Logo" />
+              <Image src={logo} width={56} height={56} className="rounded h-14 w-14 object-cover" alt="WebNDevs" />
               <span className="font-bold text-xl text-[#F9FAFB] hover:text-[#22C55E] transition-colors">
                 WebNDevs
               </span>

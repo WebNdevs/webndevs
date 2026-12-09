@@ -9,47 +9,43 @@ import logo from '../../public/logo.png';
 
 const NAV_ITEMS = [
   {
-    label: "Home",
-    href: "/",
-    type: "link",
-  },
-  {
     label: "Services",
     href: "/services",
     type: "link",
   },
   {
-    label: "About Us",
+    label: "Case Studies",
+    href: "/case-studies",
+    type: "link",
+  },
+  {
+    label: "Solutions",
+    href: "/solutions",
+    type: "dropdown",
+    children: [
+      { label: "All Solutions", href: "/solutions" },
+      { label: "Industries", href: "/industries" },
+      { label: "Free Tools", href: "/free-tools" },
+      { label: "Tools Directory", href: "/tools" },
+      { label: "Comparisons", href: "/comparisons" },
+      { label: "DataHub", href: "/datahub" },
+      { label: "Portfolio", href: "/portfolio" },
+      { label: "FAQ", href: "/faq" },
+    ],
+  },
+  {
+    label: "Blogs",
+    href: "/blogs",
+    type: "link",
+  },
+  {
+    label: "About",
     href: "/about",
     type: "link",
   },
   {
-    label: "Portfolio",
-    href: "/portfolio",
-    type: "link",
-  },
-  {
-    label: "DataHub",
-    href: "/datahub",
-    type: "dropdown",
-    children: [
-      { label: "Tools", href: "/tools" },
-      { label: "Industries", href: "/industries" },
-      { label: "Solutions", href: "/solutions" },
-      { label: "Comparisons", href: "/comparisons" },
-      { label: "Case Studies", href: "/case-studies" },
-      { label: "Blogs", href: "/blogs" },
-      { label: "Free Tools", href: "/free-tools" },
-    ],
-  },
-  {
     label: "Contact",
     href: "/contact",
-    type: "link",
-  },
-  {
-    label: "FAQ",
-    href: "/faq",
     type: "link",
   },
 ];
@@ -101,7 +97,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-18">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3">
-            <Image className='rounded h-14 w-14 object-cover' src={logo} alt="WebNDevs Logo" />
+            <Image className='rounded h-14 w-14 object-cover' src={logo} width={56} height={56} priority alt="WebNDevs Logo" />
             <span className="font-bold text-2xl text-[#F9FAFB] hover:text-[#22C55E] transition-colors">
               WebNDevs
             </span>
@@ -129,7 +125,7 @@ export function Navbar() {
                 </div>
               ))}
             <DSButton size="sm" onClick={scrollToCta}>
-              Get Started
+              Book Strategy Call
             </DSButton>
           </div>
           {/* Mobile Navigation Controls */}
@@ -154,8 +150,9 @@ export function Navbar() {
           />
         )}
 
-        {/* Side Menu */}
-        <div className={`fixed top-18 right-0 h-[calc(100vh-72px)] overflow-y-auto w-72 overscroll-contain bg-[#111827] border-t border-l rounded-l-2xl border-[#374151] shadow-2xl z-50 transition-all duration-300 lg:hidden ${mobileMenuOpen ? "translate-x-0 opacity-100 pointer-events-auto" : "translate-x-full opacity-0 pointer-events-none invisible"}`} onClick={(e) => e.stopPropagation()}>
+        {/* Side Menu (mounted only when open to avoid duplicate SSR DOM) */}
+        {mobileMenuOpen && (
+        <div className="fixed top-18 right-0 h-[calc(100vh-72px)] overflow-y-auto w-72 overscroll-contain bg-[#111827] border-t border-l rounded-l-2xl border-[#374151] shadow-2xl z-50 transition-all duration-300 lg:hidden" onClick={(e) => e.stopPropagation()}>
           <div className="flex flex-col p-6">
 
             {NAV_ITEMS.map((item) => {
@@ -180,7 +177,7 @@ export function Navbar() {
 
                   <div className="flex items-center justify-between py-3">
 
-                    {/* Go to DataHub */}
+                    {/* Go to section */}
                     <Link
                       href={item.href}
                       onClick={() => {
@@ -236,15 +233,16 @@ export function Navbar() {
               );
             })}
 
-            {/* Get Started button inside sidebar */}
+            {/* Primary CTA inside sidebar */}
             <div className="mt-6 pt-6 border-t border-[#374151]">
               <DSButton className="w-full" onClick={scrollToCta}>
-                Get Started
+                Book Strategy Call
               </DSButton>
             </div>
 
           </div>
         </div>
+        )}
       </nav>
     </header>
   );

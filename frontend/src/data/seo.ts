@@ -25,13 +25,18 @@ export function generateSEO({
   const cleanPath = path.split("?")[0].replace(/\/+$/, "").replace(/\/+/g, "/");
   const absoluteUrl = `https://webndevs.com${cleanPath.startsWith("/") ? cleanPath : "/" + cleanPath}`;
 
-  // Strip trailing duplicate brand name if present so layout template appends it once
-  const cleanTitle = title.replace(/\s*\|\s*WebNDevs$/i, "").trim();
+  // Strip trailing/leading duplicate brand name if present and normalize legacy brand string
+  const normalizedTitle = title.replace(/WND Digital Agency/gi, "WebNDevs").trim();
+  const normalizedDescription = description.replace(/WND Digital Agency/gi, "WebNDevs").trim();
+  const cleanTitle = normalizedTitle.replace(/\s*\|\s*WebNDevs$/i, "").trim();
+  const titleMetadata = /^WebNDevs\b/i.test(cleanTitle)
+    ? { absolute: cleanTitle }
+    : cleanTitle;
 
   return {
-    title: cleanTitle,
+    title: titleMetadata,
 
-    description,
+    description: normalizedDescription,
 
     keywords,
 
@@ -49,23 +54,23 @@ export function generateSEO({
         }),
 
     openGraph: {
-      title,
-      description,
+      title: normalizedTitle,
+      description: normalizedDescription,
       url: absoluteUrl,
       images: [
         {
           url: image,
           width: 1200,
           height: 630,
-          alt: title,
+          alt: normalizedTitle,
         },
       ],
     },
 
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
+      title: normalizedTitle,
+      description: normalizedDescription,
       images: [image],
     },
   };
@@ -82,8 +87,9 @@ export function generateSEOFromCMS(
 ): Metadata {
   if (!page) return generateSEO(defaults);
 
-  const seoTitle = (page.seo_title as string) || (page.title as string) || "";
-  const seoDescription = (page.seo_description as string) || "";
+  const rawTitle = ((page.seo_title as string) || (page.title as string) || "").trim();
+  const seoTitle = /^home$/i.test(rawTitle) ? "" : rawTitle;
+  const seoDescription = ((page.seo_description as string) || "").trim();
   const metaKeywords = page.meta_keywords
     ? (page.meta_keywords as string).split(",").map((keyword) => keyword.trim()).filter(Boolean)
     : [];
